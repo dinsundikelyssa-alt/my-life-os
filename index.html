@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7fa">
+<meta name="description" content="My Life OS — ton espace personnel pour organiser ton quotidien.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<title>My Life OS</title>
+<style>
+:root{--pink:#bd7895;--pink2:#f6e3eb;--pink3:#fff7fa;--ink:#604454;--muted:#a27f8e;--line:#f0dce5;--white:#fff;--green:#829b7a;--shadow:0 8px 26px #a9688312}
+*{box-sizing:border-box}body{margin:0;background:var(--pink3);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:88px}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:18px 15px 28px}.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 17px}.brand{font-family:Georgia,serif;font-size:27px;color:#a95f7f;letter-spacing:.2px}.sub{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:700}.flower{width:45px;height:45px;border-radius:50%;background:var(--pink2);display:grid;place-items:center;font-size:24px}.hello{margin:12px 0 16px}.date{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px}.hello h1{font:26px Georgia,serif;margin:3px 0}.hello p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat,.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}.stat .num{font:27px Georgia,serif;color:#985674;margin:4px 0}.stat small,.muted{color:var(--muted);font-size:12px}.nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:7px;margin:12px 0 18px;position:sticky;top:5px;z-index:5;box-shadow:var(--shadow)}.nav button{border:0;border-radius:12px;background:transparent;color:#9b7183;padding:9px 2px;font-size:10px}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{background:var(--pink);color:white}.section-title{font:22px Georgia,serif;margin:5px 0 12px}.card{margin:10px 0}.card h3{font-size:15px;margin:0 0 11px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.task,.habit,.lineitem{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f7edf1}.task:last-child,.habit:last-child,.lineitem:last-child{border:0}.task input[type=checkbox],.habit input[type=checkbox]{accent-color:var(--pink);width:18px;height:18px}.done{text-decoration:line-through;color:#b9a5ae}.tag{font-size:10px;color:#a46b83;background:#fbecf2;padding:4px 8px;border-radius:20px}.inputrow{display:flex;gap:7px;margin-top:10px}.field,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffafd;padding:11px 12px;color:var(--ink);outline:none}.field:focus,textarea:focus,select:focus{border-color:#d6a5b8}textarea{resize:vertical;min-height:130px}.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--pink);color:white;font-weight:650}.btn.light{background:#f9eaf0;color:#915b74}.btn.small{padding:8px 10px;font-size:12px}.btn:disabled{opacity:.45}.progress{height:9px;background:#f6e9ee;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--pink);border-radius:99px}.mood{display:flex;flex-wrap:wrap;gap:7px}.mood button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px}.mood button.selected{background:#f8e6ed;border-color:#d7a4b8}.goal{padding:12px 0;border-bottom:1px solid #f5e9ee}.goal:last-child{border:0}.goal input[type=range]{width:100%;accent-color:var(--pink)}.quote{background:#f8e8ee;border-radius:17px;padding:17px;color:#82536a;font:italic 18px Georgia,serif}.hidden{display:none!important}.bottomnote{text-align:center;color:#b18798;font-size:10px;letter-spacing:1px;padding:18px 0 0}.danger{color:#a64e68}.empty{color:var(--muted);font-size:13px;padding:8px 0}.watercount{font:29px Georgia,serif;color:#a95f7f}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.iconbtn{border:0;background:transparent;color:#b17d91;font-size:18px;padding:4px}.notice{font-size:11px;color:#a17e8e;line-height:1.5}.footerbtn{margin-top:8px}
+@media(min-width:600px){.app{padding:24px}.nav button{font-size:12px}.nav button span{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">My Life OS</div><div class="sub">MY LIFE · MY GOALS · MY JOURNEY</div></div><div class="flower">🌸</div></header>
+<div class="hello"><div class="date" id="todayDate"></div><h1>Bonjour, beautiful ! ♡</h1><p>Chaque petit pas compte. Avance à ton rythme.</p></div>
+<div class="stats">
+ <div class="stat"><div>☑️</div><div class="num" id="taskStat">0/0</div><small>Tâches terminées</small></div>
+ <div class="stat"><div>🌷</div><div class="num" id="habitStat">0%</div><small>Habitudes du jour</small></div>
+</div>
+<nav class="nav" id="nav">
+ <button class="active" data-page="home"><span>⌂</span>Accueil</button>
+ <button data-page="planning"><span>▦</span>Planning</button>
+ <button data-page="habits"><span>♡</span>Habitudes</button>
+ <button data-page="goals"><span>◎</span>Objectifs</button>
+ <button data-page="journal"><span>✎</span>Journal</button>
+ <button data-page="more"><span>✿</span>Plus</button>
+</nav>
+<main>
+<section id="home" class="page">
+ <h2 class="section-title">Today's overview 🌸</h2>
+ <div class="card"><div class="row between"><h3>Mes priorités</h3><span class="tag" id="taskBadge">0 terminée</span></div><div id="homeTasks"></div><div class="inputrow"><input class="field" id="taskInput" placeholder="Ajouter une tâche…"><button class="btn" id="addTask">+</button></div></div>
+ <div class="card"><h3>Mon humeur du jour</h3><div class="mood" id="moodChoices"><button data-mood="😊 Bien">😊 Bien</button><button data-mood="🥰 Heureuse">🥰 Heureuse</button><button data-mood="😌 Calme">😌 Calme</button><button data-mood="😴 Fatiguée">😴 Fatiguée</button><button data-mood="😕 Mitigée">😕 Mitigée</button></div><p class="muted" id="moodLabel">Choisis ce qui te correspond aujourd'hui.</p></div>
+ <div class="quote">« Tu n'as pas besoin d'être parfaite. Tu as simplement besoin d'avancer à ton rythme. »</div>
+</section>
+<section id="planning" class="page hidden">
+ <h2 class="section-title">Mon planning 🗓️</h2>
+ <div class="card"><h3>Mes tâches et rendez-vous</h3><div id="planningTasks"></div><div class="inputrow"><input class="field" id="planInput" placeholder="Nouvelle tâche ou rendez-vous…"><button class="btn" id="addPlan">Ajouter</button></div></div>
+ <div class="card"><h3>Mes routines</h3><div class="mood" id="routineTabs"><button class="selected" data-routine="Matin">☀️ Matin</button><button data-routine="Soir">🌙 Soir</button></div><div id="routineList" class="muted" style="margin-top:12px"></div></div>
+</section>
+<section id="habits" class="page hidden">
+ <h2 class="section-title">My habit tracker ♡</h2>
+ <div class="card"><div class="row between"><h3>Progression du jour</h3><strong id="habitPercent" style="color:#a95f7f;font:24px Georgia"></strong></div><div class="progress"><i id="habitBar" style="width:0%"></i></div><p class="muted" id="habitSummary"></p><div id="habitList"></div><div class="inputrow"><input class="field" id="habitInput" placeholder="Créer une habitude…"><button class="btn" id="addHabit">+</button></div><button class="btn light small footerbtn" id="resetHabits">Réinitialiser les cases du jour</button></div>
+</section>
+<section id="goals" class="page hidden">
+ <h2 class="section-title">My goals & dreams ✨</h2>
+ <div class="card"><h3>Mes objectifs</h3><div id="goalList"></div><div class="inputrow"><input class="field" id="goalInput" placeholder="Un nouvel objectif…"><button class="btn" id="addGoal">+</button></div></div>
+ <div class="card"><h3>Ma bucket list 🌍</h3><div id="projectList"></div><div class="inputrow"><input class="field" id="projectInput" placeholder="Un rêve ou projet…"><button class="btn" id="addProject">+</button></div></div>
+</section>
+<section id="journal" class="page hidden">
+ <h2 class="section-title">My little journal 📔</h2>
+ <div class="card"><div class="date" id="journalDate"></div><h3 style="margin-top:8px">Mes pensées du jour</h3><textarea id="journalText" placeholder="Aujourd'hui, j'aimerais écrire sur…"></textarea><p class="notice">Ton journal est enregistré dans le stockage de ce navigateur sur cet appareil. Évite d'y inscrire des informations très sensibles et pense à protéger l'accès à ton téléphone.</p><div class="row between"><span class="muted" id="journalSaved">Sauvegarde automatique</span><button class="btn light small" id="clearJournal">Effacer ce texte</button></div></div>
+ <div class="card"><h3>Mes gratitudes</h3><p class="muted">Trois petites choses qui ont rendu ma journée meilleure :</p><textarea id="gratitudeText" placeholder="1.&#10;2.&#10;3."></textarea></div>
+</section>
+<section id="more" class="page hidden">
+ <h2 class="section-title">My personal space 🌸</h2>
+ <div class="card"><h3>💰 Mes finances</h3><div class="two"><label class="muted">Budget (€)<input class="field" id="budget" type="number" min="0" placeholder="0"></label><label class="muted">Dépenses (€)<input class="field" id="expenses" type="number" min="0" placeholder="0"></label></div><p class="muted">Solde restant estimé</p><div class="watercount" id="balance">0,00 €</div></div>
+ <div class="card"><h3>💧 Mon hydratation</h3><div class="row between"><span class="watercount" id="waterCount">0 verre(s)</span><div class="row"><button class="btn light" id="waterMinus">−</button><button class="btn" id="waterPlus">+</button></div></div><p class="muted">Un simple repère pour penser à boire régulièrement.</p></div>
+ <div class="card"><h3>🛍️ Ma liste de courses</h3><div id="shoppingList"></div><div class="inputrow"><input class="field" id="shoppingInput" placeholder="Ajouter un article…"><button class="btn" id="addShopping">+</button></div></div>
+ <div class="card"><h3>⚙️ Mes données</h3><p class="notice">Les données restent dans le stockage local de ce navigateur. Elles ne sont pas synchronisées entre appareils et peuvent être perdues si tu effaces les données du navigateur. Ce n'est pas un service de stockage chiffré.</p><button class="btn light small" id="exportData">Exporter une sauvegarde JSON</button><button class="btn light small" id="importButton">Importer une sauvegarde</button><input id="importFile" type="file" accept="application/json" class="hidden"><button class="btn light small danger" id="resetAll">Réinitialiser toutes mes données</button></div>
+</section>
+</main>
+<div class="bottomnote">✿ GROW AT YOUR OWN PACE · MY LIFE OS ✿</div>
+</div>
+<script>
+const KEY='myLifeOS_v1';
+const defaults={
+ tasks:[{id:1,name:'Organiser ma journée',done:false,priority:'Haute'},{id:2,name:'Avancer dans mes révisions',done:false,priority:'Moyenne'},{id:3,name:'Prendre un moment pour moi',done:false,priority:'Basse'},{id:4,name:'Ranger mon espace',done:true,priority:'Basse'}],
+ habits:[{id:1,name:'Boire suffisamment d’eau',done:false,emoji:'💧'},{id:2,name:'Lire quelques pages',done:false,emoji:'📖'},{id:3,name:'Bouger et prendre l’air',done:false,emoji:'🌷'},{id:4,name:'Prendre soin de ma peau',done:false,emoji:'🧴'},{id:5,name:'Ranger mon environnement',done:false,emoji:'🕯️'},{id:6,name:'Écrire dans mon journal',done:false,emoji:'📝'}],
+ goals:[{id:1,name:'Réussir mes objectifs scolaires',progress:35,category:'Études'},{id:2,name:'Développer de bonnes habitudes',progress:50,category:'Personnel'},{id:3,name:'Mieux organiser mon quotidien',progress:20,category:'Organisation'}],
+ projects:['Découvrir de nouvelles activités','Lire davantage','Organiser un voyage'],shopping:[],mood:'',water:0,budget:'',expenses:'',journal:{},gratitude:{}
+};
+let data=load(); let currentRoutine='Matin';
+function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderStats()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const $=id=>document.getElementById(id);
+function today(){let d=new Date();return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+const dayKey=()=>new Date().toISOString().slice(0,10);
+$('todayDate').textContent=today().toUpperCase();$('journalDate').textContent=today().toUpperCase();
+function renderStats(){let done=data.tasks.filter(t=>t.done).length;let pct=data.habits.length?Math.round(data.habits.filter(h=>h.done).length/data.habits.length*100):0;$('taskStat').textContent=done+'/'+data.tasks.length;$('habitStat').textContent=pct+'%';$('taskBadge').textContent=done+' terminée(s)';}
+function taskHTML(t){return `<div class="task"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span class="grow ${t.done?'done':''}">${esc(t.name)}</span><button class="iconbtn" data-delete-task="${t.id}" aria-label="Supprimer">×</button></div>`}
+function renderTasks(){let h=data.tasks.map(taskHTML).join('')||'<p class="empty">Aucune tâche pour le moment.</p>';$('homeTasks').innerHTML=h;$('planningTasks').innerHTML=h;document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{let t=data.tasks.find(x=>x.id==el.dataset.task);if(t)t.done=el.checked;save();renderTasks()});document.querySelectorAll('[data-delete-task]').forEach(el=>el.onclick=()=>{data.tasks=data.tasks.filter(x=>x.id!=el.dataset.deleteTask);save();renderTasks()})}
+function addTask(v){v=v.trim();if(!v)return;data.tasks.push({id:Date.now(),name:v,done:false,priority:'Moyenne'});save();renderTasks()}
+$('addTask').onclick=()=>{addTask($('taskInput').value);$('taskInput').value=''};$('addPlan').onclick=()=>{addTask($('planInput').value);$('planInput').value=''};
+function renderHabits(){let pct=data.habits.length?Math.round(data.habits.filter(h=>h.done).length/data.habits.length*100):0;$('habitPercent').textContent=pct+'%';$('habitBar').style.width=pct+'%';$('habitSummary').textContent=data.habits.filter(h=>h.done).length+' habitude(s) réalisée(s) sur '+data.habits.length;$('habitList').innerHTML=data.habits.map(h=>`<div class="habit"><span>${h.emoji||'🌸'}</span><input type="checkbox" data-habit="${h.id}" ${h.done?'checked':''}><span class="grow ${h.done?'done':''}">${esc(h.name)}</span><button class="iconbtn" data-del-habit="${h.id}">×</button></div>`).join('')||'<p class="empty">Ajoute ta première habitude.</p>';document.querySelectorAll('[data-habit]').forEach(el=>el.onchange=()=>{let h=data.habits.find(x=>x.id==el.dataset.habit);if(h)h.done=el.checked;save();renderHabits()});document.querySelectorAll('[data-del-habit]').forEach(el=>el.onclick=()=>{data.habits=data.habits.filter(x=>x.id!=el.dataset.delHabit);save();renderHabits()});}
+$('addHabit').onclick=()=>{let v=$('habitInput').value.trim();if(v){data.habits.push({id:Date.now(),name:v,done:false,emoji:'🌸'});$('habitInput').value='';save();renderHabits()}};$('resetHabits').onclick=()=>{data.habits.forEach(h=>h.done=false);save();renderHabits()};
+function renderGoals(){$('goalList').innerHTML=data.goals.map(g=>`<div class="goal"><div class="row between"><strong>${esc(g.name)}</strong><span class="tag">${g.progress}%</span><button class="iconbtn" data-del-goal="${g.id}">×</button></div><input type="range" min="0" max="100" step="5" value="${g.progress}" data-goal="${g.id}"></div>`).join('')||'<p class="empty">Ajoute un objectif.</p>';document.querySelectorAll('[data-goal]').forEach(el=>el.oninput=()=>{let g=data.goals.find(x=>x.id==el.dataset.goal);if(g){g.progress=+el.value;save();renderGoals()}});document.querySelectorAll('[data-del-goal]').forEach(el=>el.onclick=()=>{data.goals=data.goals.filter(x=>x.id!=el.dataset.delGoal);save();renderGoals()});$('projectList').innerHTML=data.projects.map((p,i)=>`<div class="lineitem"><span>✧</span><span class="grow">${esc(p)}</span><button class="iconbtn" data-del-project="${i}">×</button></div>`).join('')||'<p class="empty">Ta liste est encore vide.</p>';document.querySelectorAll('[data-del-project]').forEach(el=>el.onclick=()=>{data.projects.splice(+el.dataset.delProject,1);save();renderGoals()})}
+$('addGoal').onclick=()=>{let v=$('goalInput').value.trim();if(v){data.goals.push({id:Date.now(),name:v,progress:0,category:'Personnel'});$('goalInput').value='';save();renderGoals()}};$('addProject').onclick=()=>{let v=$('projectInput').value.trim();if(v){data.projects.push(v);$('projectInput').value='';save();renderGoals()}};
+const routines={Matin:['Me réveiller tranquillement','Prendre mon petit-déjeuner','Me préparer','Consulter mes priorités'],Soir:['Ranger mon espace','Préparer le lendemain','Prendre un moment calme','Écrire dans mon journal']};
+function renderRoutine(){$('routineList').innerHTML=routines[currentRoutine].map(x=>'• '+x).join('<br>')}
+document.querySelectorAll('[data-routine]').forEach(b=>b.onclick=()=>{currentRoutine=b.dataset.routine;document.querySelectorAll('[data-routine]').forEach(x=>x.classList.toggle('selected',x===b));renderRoutine()});
+function renderMood(){document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===data.mood));$('moodLabel').textContent=data.mood?'Humeur sélectionnée : '+data.mood:'Choisis ce qui te correspond aujourd’hui.'}
+document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{data.mood=b.dataset.mood;save();renderMood()});
+$('journalText').value=data.journal[dayKey()]||'';$('gratitudeText').value=data.gratitude[dayKey()]||'';$('journalText').oninput=()=>{data.journal[dayKey()]=$('journalText').value;save();$('journalSaved').textContent='Enregistré ✓'};$('gratitudeText').oninput=()=>{data.gratitude[dayKey()]=$('gratitudeText').value;save()};$('clearJournal').onclick=()=>{if(confirm('Effacer le texte du journal pour aujourd’hui ?')){$('journalText').value='';data.journal[dayKey()]='';save()}};
+function renderMore(){$('budget').value=data.budget;$('expenses').value=data.expenses;$('balance').textContent=(Number(data.budget||0)-Number(data.expenses||0)).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});$('waterCount').textContent=data.water+' verre(s)';$('shoppingList').innerHTML=data.shopping.map((s,i)=>`<div class="lineitem"><input type="checkbox" ${s.done?'checked':''} data-shop="${i}"><span class="grow ${s.done?'done':''}">${esc(s.name)}</span><button class="iconbtn" data-shopdel="${i}">×</button></div>`).join('')||'<p class="empty">Aucun article.</p>';document.querySelectorAll('[data-shop]').forEach(el=>el.onchange=()=>{data.shopping[+el.dataset.shop].done=el.checked;save();renderMore()});document.querySelectorAll('[data-shopdel]').forEach(el=>el.onclick=()=>{data.shopping.splice(+el.dataset.shopdel,1);save();renderMore()})}
+['budget','expenses'].forEach(id=>$(id).oninput=()=>{data[id]=$(id).value;save();$('balance').textContent=(Number(data.budget||0)-Number(data.expenses||0)).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})});$('waterPlus').onclick=()=>{data.water++;save();renderMore()};$('waterMinus').onclick=()=>{data.water=Math.max(0,data.water-1);save();renderMore()};$('addShopping').onclick=()=>{let v=$('shoppingInput').value.trim();if(v){data.shopping.push({name:v,done:false});$('shoppingInput').value='';save();renderMore()}};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-os-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importButton').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());data={...structuredClone(defaults),...obj};save();location.reload()}catch(err){alert('Fichier de sauvegarde invalide.')}};
+$('resetAll').onclick=()=>{if(confirm('Supprimer toutes les données enregistrées dans My Life OS sur cet appareil ?')){localStorage.removeItem(KEY);location.reload()}};
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.page));if(b.dataset.page==='more')renderMore();window.scrollTo({top:0,behavior:'smooth'})});
+renderStats();renderTasks();renderHabits();renderGoals();renderRoutine();renderMood();renderMore();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
